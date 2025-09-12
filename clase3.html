@@ -1,0 +1,156 @@
+import { useState } from 'react';
+
+ const PropertyRegistrationForm = () => {
+  const [formData, setFormData] = useState({
+    tipoPropiedad: '',
+    direccion: '',
+    area: '',
+    nombrePropietario: '',
+    telefono: '',
+    valor: ''
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log('Datos del formulario:', formData);
+  };
+
+  return (
+    <div className="p-4 bg-gray-100 min-h-screen">
+      <div className="max-w-md mx-auto bg-white p-6 rounded shadow">
+        <h1 className="text-xl font-bold mb-4 text-center">
+          Registro de Propiedad
+        </h1>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Información Básica */}
+          <fieldset className="border p-4 rounded">
+            <legend className="font-semibold">Información Básica</legend>
+
+            <div className="mb-3">
+              <label htmlFor="tipoPropiedad" className="block mb-1">
+                Tipo de Propiedad:
+              </label>
+              <select
+                id="tipoPropiedad"
+                name="tipoPropiedad"
+                value={formData.tipoPropiedad}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+              >
+                <option value="">Seleccione...</option>
+                <option value="casa">Casa</option>
+                <option value="apartamento">Apartamento</option>
+                <option value="terreno">Terreno</option>
+              </select>
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="direccion" className="block mb-1">
+                Dirección:
+              </label>
+              <input
+                type="text"
+                id="direccion"
+                name="direccion"
+                value={formData.direccion}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+                placeholder="Calle y número"
+              />
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="area" className="block mb-1">
+                Área (m²):
+              </label>
+              <input
+                type="number"
+                id="area"
+                name="area"
+                value={formData.area}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+                placeholder="Ej: 120"
+              />
+            </div>
+          </fieldset>
+
+          {/* Datos del Propietario */}
+          <fieldset className="border p-4 rounded">
+            <legend className="font-semibold">Datos del Propietario</legend>
+
+            <div className="mb-3">
+              <label htmlFor="nombrePropietario" className="block mb-1">
+                Nombre:
+              </label>
+              <input
+                type="text"
+                id="nombrePropietario"
+                name="nombrePropietario"
+                value={formData.nombrePropietario}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+                placeholder="Nombre completo"
+              />
+            </div>
+
+            <div className="mb-3">
+              <label htmlFor="telefono" className="block mb-1">
+                Teléfono:
+              </label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                value={formData.telefono}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+                placeholder="300 123 4567"
+              />
+            </div>
+          </fieldset>
+
+          {/* Valor de la Propiedad */}
+          <fieldset className="border p-4 rounded">
+            <legend className="font-semibold">Valor</legend>
+
+            <div className="mb-3">
+              <label htmlFor="valor" className="block mb-1">
+                Valor (USD):
+              </label>
+              <input
+                type="number"
+                id="valor"
+                name="valor"
+                value={formData.valor}
+                onChange={handleInputChange}
+                className="w-full border p-2 rounded"
+                placeholder="0.00"
+              />
+            </div>
+          </fieldset>
+
+          <button
+            type="submit"
+            className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+          >
+            Registrar Propiedad
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+ };
+
+export default PropertyRegistrationForm;
